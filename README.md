@@ -31,6 +31,7 @@ la instantánea de OpenStreetMap está en `meta.json` (`osm_date`).
 | `basemap.geojson` | Tierra (contorno = costa) y límites municipales simplificados |
 | `history.json` | Cambios de la red con fecha desde el 14/12/2020 (aperturas, cierres, cortes…) |
 | `id_equivalences.json` | Identificadores que cambiaron entre versiones (antiguo → nuevo) |
+| `tracks.geojson` | Opcional: cada vía de OSM (generales, apartaderos, playas, ramales, escapes) para dibujar el detalle, ligada a sus tramos |
 | `report.json` | Estadísticas, atributos desconocidos, validaciones y huecos de la cronología |
 | `sources.json` | Fuentes usadas, con versión, licencia, atribución y huella SHA-256 |
 
@@ -75,6 +76,18 @@ administrador de infraestructura), `alt_names`, `municipality_code` (INE, 5 díg
 temporales), `status` (`confirmed` o `planned`), `edges`, `stations`, `set` (atributos nuevos) y
 `source` (URL de la fuente). La red de `network.json` describe el estado al inicio
 (`meta.start_date`) más todo lo que existe en algún momento; los cambios se aplican en orden.
+
+**Vía (`tracks.geojson` → `features[]`):** `LineString` en coordenadas locales (redondeadas a
+0,1 m, simplificadas a 1 m conservando las agujas). Propiedades: `osm_id`; `version` (`both` si la
+vía es igual en las dos instantáneas, `start` si solo existe o era distinta al inicio, `now` si
+solo existe o es distinta ahora); `status` (`active` o `construction`), `railway`, `service`,
+`usage`, `network_kind`, `gauge`, `electrified`, `voltage`, `max_speed_kmh`, `tracks` y `ref`
+tal como los da OSM (si faltan, no se inventan); `from` y `to` (intervalo de fechas en que la
+versión existe, tomado de `history.json` o de las fechas de OSM; sin ellos, sin límite); y
+`segments`: lista de `[id de tramo o null, primer vértice, último vértice]` que reparte la
+geometría entre los tramos de `network.json` (`null`: vía que no forma parte de la red, como una
+playa o un apartadero). El nacional solo trae versiones `now`. `report.json` resume la capa en
+su sección `tracks`.
 
 ## Metodología (resumen)
 

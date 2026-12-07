@@ -65,6 +65,66 @@
     },
     "commuter_validation": {
       "type": "object"
+    },
+    "tracks": {
+      "type": "object",
+      "required": [
+        "versions",
+        "km_by_class",
+        "linked_main_km_ratio",
+        "unlinked_main",
+        "changed",
+        "approximate_dates",
+        "osm_dates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "km_by_class": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "linked_main_km_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unlinked_main": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "osm_id",
+              "km"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "osm_id": {
+                "type": "integer"
+              },
+              "km": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "changed": {
+          "type": "integer"
+        },
+        "approximate_dates": {
+          "type": "integer"
+        },
+        "osm_dates": {
+          "type": "integer"
+        }
+      }
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",

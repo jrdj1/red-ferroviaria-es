@@ -1,5 +1,20 @@
 # Cambios
 
+## v2026.12.0 — 2026-12-07
+
+Nueva capa de vías de OSM (`tracks.geojson`, opcional). Misma instantánea de OSM (1/11/2026).
+
+- Nuevo fichero `tracks.geojson` en `regions/levante/` y `national/`, con su esquema
+  `schemas/tracks.schema.json`: cada vía de OpenStreetMap (generales, apartaderos, playas de vías,
+  ramales y escapes, también las de uso industrial, militar, turístico o de pruebas), con sus
+  atributos de OSM, el intervalo de fechas en que existe y su reparto entre los tramos de
+  `network.json` (o ninguno, si la vía no forma parte de la red). Descrito en el README.
+- `regions/levante/`: 4526 versiones de vías (2054 iguales en 2020 y ahora, 860 solo de 2020 y
+  1612 solo actuales); el 99,9 % de los km de vías generales queda ligado a un tramo. 1,85 MB.
+- `national/`: 42.851 vías actuales; el 99,5 % de los km de vías generales, ligado. 18,3 MB.
+- `report.json` gana la sección `tracks` (km por clase, vías generales sin tramo, fechas).
+  El resto de ficheros no cambia byte a byte.
+
 ## v2026.11.4 — 2026-11-24
 
 Estaciones del dataset nacional que no llegaban a ninguna otra. Misma instantánea de OSM (1/11/2026).
