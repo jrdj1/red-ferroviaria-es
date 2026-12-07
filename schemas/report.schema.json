@@ -36,6 +36,19 @@
         "type": "integer"
       }
     },
+    "tracks_by_source": {
+      "description": "Origen del número de vías de los tramos: tag (etiqueta tracks de OSM), counted (vías paralelas agrupadas), single_way (una sola vía en OSM) o connector (aguja).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["edges", "km"],
+        "additionalProperties": false,
+        "properties": {
+          "edges": {"type": "integer", "minimum": 0},
+          "km": {"type": "number", "minimum": 0}
+        }
+      }
+    },
     "gaps": {
       "type": "array",
       "items": {

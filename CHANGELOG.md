@@ -1,5 +1,19 @@
 # Cambios
 
+## v2026.12.1 — 2026-12-07
+
+Número de vías conocido en todos los tramos. Misma instantánea de OSM (1/11/2026).
+
+- `network.json`: ningún tramo lleva ya `tracks` en `unknown`. En OSM cada vía física es una vía
+  de OSM y la etiqueta `tracks` solo se usa cuando varias se dibujan con una línea: un tramo cuyo
+  corredor tiene una sola vía sin etiqueta tiene una vía, y las agujas también. El valor de
+  `tracks` no cambia en ningún tramo; solo deja de marcarse como desconocido. `regions/levante/`:
+  337 tramos (505 km); `national/`: 3404 tramos (5708 km).
+- `report.json` gana `tracks_by_source` (tramos y km según el origen del número de vías: `tag`,
+  `counted`, `single_way` o `connector`), descrito en `schemas/report.schema.json`.
+- Los ids de tramos y estaciones no cambian. `history.json`, `stations.json` y `tracks.geojson`
+  no cambian byte a byte.
+
 ## v2026.12.0 — 2026-12-07
 
 Nueva capa de vías de OSM (`tracks.geojson`, opcional). Misma instantánea de OSM (1/11/2026).

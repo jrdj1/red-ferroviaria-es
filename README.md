@@ -32,7 +32,7 @@ la instantánea de OpenStreetMap está en `meta.json` (`osm_date`).
 | `history.json` | Cambios de la red con fecha desde el 14/12/2020 (aperturas, cierres, cortes…) |
 | `id_equivalences.json` | Identificadores que cambiaron entre versiones (antiguo → nuevo) |
 | `tracks.geojson` | Opcional: cada vía de OSM (generales, apartaderos, playas, ramales, escapes) para dibujar el detalle, ligada a sus tramos |
-| `report.json` | Estadísticas, atributos desconocidos, validaciones y huecos de la cronología |
+| `report.json` | Estadísticas, atributos desconocidos, origen del número de vías (`tracks_by_source`), validaciones y huecos de la cronología |
 | `sources.json` | Fuentes usadas, con versión, licencia, atribución y huella SHA-256 |
 
 ## Diccionario de datos
@@ -53,7 +53,7 @@ EPSG:4083 en Canarias), **restando** `meta.origin`. Coordenada real = valor + or
 | `gauge` | `iberian` \| `standard` \| `metric` \| `mixed` | Ancho (1668, 1435, 1000 mm, mixto) |
 | `electrified` | booleano | Electrificado |
 | `max_speed_kmh` | entero | Velocidad máxima |
-| `tracks` | entero | Número de vías |
+| `tracks` | entero | Número de vías; nunca desconocido (etiqueta `tracks` de OSM, vías paralelas contadas, o 1 si OSM dibuja una sola vía) |
 | `usage` | `passenger` \| `freight` \| `mixed` | Uso |
 | `commuter` | booleano | Servido por Cercanías |
 | `border` | booleano | Sale de la región hasta el primer nodo exterior |
