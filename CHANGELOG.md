@@ -1,5 +1,22 @@
 # Cambios
 
+## v2026.12.2 — 2026-12-20
+
+Conexión ibérica de Alicante con Murcia del Carmen y Águilas en 2020. Misma instantánea de OSM
+(1/11/2026).
+
+- `regions/levante/`: cuatro conectores cierran huecos de mapeo de 200, 41, 30 y 249 m junto a
+  Murcia y Águilas, donde la vía de ancho ibérico está en OSM a los dos lados. Con ellos vuelven a
+  existir las rutas Alicante–Murcia del Carmen (C-1) y Murcia del Carmen–Águilas (C-2) que estaban
+  en servicio el 14/12/2020. La construcción falla si se pierde alguna de las dos.
+- `network.json`: 4 tramos nuevos (0,5 km); ningún id de tramo, nudo o estación desaparece ni
+  cambia.
+- `stations.json`: Murcia del Carmen pertenece ahora a la red convencional, además de a la de alta
+  velocidad.
+- `tracks.geojson`: cambia el reparto entre tramos o la fecha de 9 vías junto a Murcia. En 6 de
+  ellas, un cambio fechado el 19/12/2022 pasa a tener fecha aproximada (la de la instantánea).
+- `history.json`, `id_equivalences.json` y `national/` no cambian byte a byte.
+
 ## v2026.12.1 — 2026-12-07
 
 Número de vías conocido en todos los tramos. Misma instantánea de OSM (1/11/2026).
