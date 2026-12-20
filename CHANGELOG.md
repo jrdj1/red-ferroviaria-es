@@ -1,5 +1,17 @@
 # Cambios
 
+## v2026.12.3 — 2026-12-20
+
+Corrección del corte por obras entre Xàtiva y Alcoi. Misma instantánea de OSM (1/11/2026).
+
+- `regions/levante/history.json`: el cierre `corte-xativa-alcoi-renovacion` (desde el 24/3/2025)
+  ya no incluye los 5 tramos (442 m) entre la estación de Xàtiva y la aguja de la línea de Alcoi,
+  que también usa la línea València–Xàtiva. Con ellos cerrados, esa línea quedaba cortada por error
+  hasta septiembre de 2027.
+- Un cierre temporal ya no cierra la vía de cabecera que comparte con otra línea en servicio. Ningún
+  otro evento cambia.
+- El resto de ficheros y `national/` no cambian byte a byte.
+
 ## v2026.12.2 — 2026-12-20
 
 Conexión ibérica de Alicante con Murcia del Carmen y Águilas en 2020. Misma instantánea de OSM
